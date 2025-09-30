@@ -1,0 +1,17 @@
+<h2><?php echo $titulo; ?></h2>
+
+<p>
+    <strong>Titulo:</strong> <?php echo $post['titulo']; ?>
+</p>
+<p>
+    <strong>Cuerpo:</strong> <?php echo $post['cuerpo']; ?>
+</p>
+<?php if (!empty($post['imagen'])): ?>
+<p>
+    <strong>Imagen:</strong> <img src="<?php echo $_layoutParams['root']; ?>public/img/post/<?php echo $post['imagen']; ?>" alt="Imagen" />
+</p>
+<?php endif; ?>
+
+<p>
+    <a href="<?php echo $_layoutParams['root']; ?>post">Volver</a>
+</p>

@@ -1,0 +1,18 @@
+<form id="form1" method="POST" action="<?php echo $_layoutParams['root']; ?>post/nuevo" enctype="multipart/form-data">
+    <input type="hidden" name="Guardar" value="1" />
+    <p>
+        Titulo:<br/>
+        <input type="text" name="titulo" id="titulo" value="<?php echo isset($datos['titulo']) ? $datos['titulo'] : ''; ?>" />
+    </p>
+    <p>
+        Cuerpo:<br/>
+        <textarea name="cuerpo" id="cuerpo"><?php echo isset($datos['cuerpo']) ? $datos['cuerpo'] : ''; ?></textarea>
+    </p>
+
+    <p>
+        Imagen:<br/>
+        <input type="file" name="imagen" id="imagen" />
+    </p>
+
+    <input type="submit" class="button" value="Guardar" />
+</form>

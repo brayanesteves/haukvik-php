@@ -1,0 +1,49 @@
+<h2>Prueba</h2>
+
+<div class="well well-small">
+    <form id="form1" class="form-inline">
+        Nombre: <input type="text" name="nombre" id="nombre" />
+        <button type="button" id="btnEnviar" class="btn"><i class="icon-search"></i></button>
+
+        <br /> <br />
+
+        <select id="pais">
+            <option value=""> - Seleccione pais - </option>
+            <?php foreach ($paises as $ps): ?>
+                <option value="<?php echo $ps['id']; ?>"><?php echo $ps['pais']; ?></option>
+            <?php endforeach; ?>
+        </select>
+
+        <select id="ciudad">
+            <option value=""> - Seleccione ciudad - </option>
+        </select>
+    </form>
+</div>
+
+<div id="lista_registros">
+    <?php if (isset($posts) && count($posts)): ?>
+        <table class="table table-bordered table-condensed table-striped">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Pais</th>
+                <th>Ciudad</th>
+            </tr>
+
+            <?php foreach ($posts as $datos): ?>
+            <tr>
+                <td><?php echo $datos['id']; ?></td>
+                <td><?php echo $datos['nombre']; ?></td>
+                <td><?php echo $datos['pais']; ?></td>
+                <td><?php echo $datos['ciudad']; ?></td>
+            </tr>
+            <?php endforeach; ?>
+        </table>
+    <?php else: ?>
+        <p>
+            <strong>No hay posts!</strong>
+        </p>
+    <?php endif; ?>
+
+    <?php echo $paginacion ?? ''; ?>
+</div>

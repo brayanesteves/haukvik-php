@@ -1,0 +1,39 @@
+/* Error page styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+#error-main {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+#error-header h1 {
+    color: #d9534f;
+    text-align: center;
+}
+
+#error-content {
+    text-align: center;
+    margin: 20px 0;
+}
+
+#error-content h2 {
+    color: #d9534f;
+}
+
+#error-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #777;
+}

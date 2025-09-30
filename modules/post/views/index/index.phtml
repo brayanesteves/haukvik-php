@@ -1,0 +1,43 @@
+<h2>Últimos Posts</h2>
+<?php
+error_log("DEBUG: postListViewModel isset: " . (isset($postListViewModel) ? 'yes' : 'no'));
+error_log("DEBUG: posts isset: " . (isset($posts) ? 'yes count ' . count($posts) : 'no'));
+if (isset($postListViewModel)) {
+    error_log("DEBUG: postListViewModel isEmpty: " . ($postListViewModel->isEmpty() ? 'yes' : 'no'));
+}
+?>
+<?php if (isset($posts) && !empty($posts)): ?>
+<table>
+    <?php foreach ($posts as $post): ?>
+    <tr>
+        <td><?php echo $post['id']; ?></td>
+        <td><?php echo $post['titulo']; ?></td>
+        <td><?php echo $post['cuerpo']; ?></td>
+        <td>
+            <?php if (isset($post['imagen'])): ?>
+                <a href="<?php echo $_layoutParams['root']; ?>public/img/post/<?php echo $post['imagen']; ?>" target="_blank">
+                    <img src="<?php echo $_layoutParams['root']; ?>public/img/post/thumb/thumb_<?php echo $post['imagen']; ?>"/>
+                </a>
+            <?php endif; ?>
+        </td>
+        <td>
+            <a href="<?php echo $_layoutParams['root']; ?>post/index/view/<?php echo $post['id']; ?>">Ver</a>
+            <a href="<?php echo $_layoutParams['root']; ?>post/index/editar/<?php echo $post['id']; ?>">Editar</a>
+            <a href="<?php echo $_layoutParams['root']; ?>post/index/eliminar/<?php echo $post['id']; ?>">Eliminar</a>
+        </td>
+    </tr>
+    <?php endforeach; ?>
+</table>
+<?php else: ?>
+<p>
+    <strong>¡No hay <b>posts</b>!</strong>
+</p>
+<?php endif; ?>
+
+<?php echo $paginacion; ?>
+
+<?php //if ($_acl->permiso('nuevo_post')): ?>
+<p>
+    <a href="<?php echo $_layoutParams['root']; ?>post/index/nuevo">Agregar Post</a>
+</p>
+<?php //endif; ?>

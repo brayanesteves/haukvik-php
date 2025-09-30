@@ -1,0 +1,32 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en">
+<head>
+    <title>Error - <?php echo isset($titulo) ? $titulo : "Application Error"; ?></title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf8" />
+    <link href="<?php echo $_layoutParams['ruta_css']; ?>error.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <div id="error-main">
+        <div id="error-header">
+            <h1><?php echo $_layoutParams['configs']['app_name']; ?> - Error</h1>
+        </div>
+
+        <div id="error-content">
+            <h2>An error occurred</h2>
+            <p><?php echo isset($error_message) ? $error_message : "Unknown error"; ?></p>
+        </div>
+
+        <div id="error-footer">
+            <p>&copy; <?php echo date('Y'); ?> <?php echo $_layoutParams['configs']['app_company']; ?></p>
+        </div>
+    </div>
+
+    <script src="<?php echo $_layoutParams['root']; ?>libs/jquery/version/1.7.1/js/jquery-1.7.1.js" type="text/javascript"></script>
+    <?php if (isset($_layoutParams['js']) && count($_layoutParams['js'])): ?>
+    <?php foreach ($_layoutParams['js'] as $js): ?>
+    <script src="<?php echo $js; ?>" type="text/javascript"></script>
+    <?php endforeach; ?>
+    <?php endif; ?>
+</body>
+</html>
